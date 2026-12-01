@@ -22,10 +22,12 @@ jobs:
     - uses: actions/checkout@v3
 
   process:
+    env:
+        STAGE2: beta
     runs-on: ubuntu-latest
     steps:
     - name: Run a one-line script
-      run: echo "Hello, Hi!"
+      run: echo "Hello, ${{ STAGE2 }} Hi!"
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
