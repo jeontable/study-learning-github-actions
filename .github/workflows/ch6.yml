@@ -33,5 +33,5 @@ jobs:
 
     - name: Run a multi-line script
       run: |
-        echo "Add other ${{ GITHUB_WORKFLOW }} to build"
-        echo "test, adn deploy your project"
+        echo "Add other $GITHUB_WORKFLOW to build"
+        echo "test, adn ${{ github.workflow}} your project"
