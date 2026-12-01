@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Run a one-line script
-      run: echo "Hello, ${{ STAGE2 }} Hi!"
+      run: echo "Hello, ${{ env.STAGE2 }} Hi!"
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
