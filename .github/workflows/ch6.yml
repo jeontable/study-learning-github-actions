@@ -25,9 +25,14 @@ jobs:
     env:
         STAGE2: beta
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: sh
+        working-directory: test
     steps:
     - name: Run a one-line script
       if: runner.os == 'Linux'
+      shell: bash
       run: echo "Hello, ${{ env.STAGE2 }} Hi!"
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
