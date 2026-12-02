@@ -1,5 +1,5 @@
-name: 구성파일테스트
-run-name: Pipeline2 run by @${{ github.actor }}
+name: 구성파일테스트dev
+run-name: 구성파일테스트dev run by @${{ github.actor }}
 
 
 on:
@@ -34,7 +34,7 @@ jobs:
       if: runner.os == 'Linux'
       shell: bash
       run: |
-        echo "Hello, ${{ env.STAGE2 }} Hi!"
+        echo "Hello, ${{ env.STAGE2 }} Hid!"
         echo $SEHLL
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
