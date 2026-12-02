@@ -34,7 +34,7 @@ jobs:
       if: runner.os == 'Linux'
       shell: bash
       run: |
-        echo "Hello, ${{ env.STAGE2 }} Hi!"
+        echo "Hello, ${{ env.STAGE2 }} Hid!"
         echo $SEHLL
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
