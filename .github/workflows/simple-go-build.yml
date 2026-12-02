@@ -40,3 +40,4 @@ jobs:
                 draft: true
                 name: dev
                 files: greeting-deploy
+                fail_on_unmatched_files: true
