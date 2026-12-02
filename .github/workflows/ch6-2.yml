@@ -1,5 +1,5 @@
 name: 구성파일테스트
-run-name: Pipeline2 run by @${{ github.actor }}
+run-name: 구성파일테스트 run by @${{ github.actor }}
 
 
 on:
