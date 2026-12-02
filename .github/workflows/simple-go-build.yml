@@ -21,4 +21,22 @@ jobs:
                 path: build/
                 if-no-files-found: error
                 retention-days: 1
-
+    deploy-dev:
+        needs: [build]
+        runs-on: ubuntu-latest
+        environment:
+            name: dev
+        steps:
+            - name: Downlod candidate artifact
+              uses: actions/download-artifact@v7
+              with:
+                name: helloworld-linux
+            - name: release to dev
+              uses: softprops/action-gh-release@0.1.15
+              with:
+                tag_name: v${{ vars.DEV_VERSION }}
+                token: ${{ secrets.DEV_TOKEN }}
+                prerelease: true
+                draft: true
+                name: dev
+                files: greeting-deploy
