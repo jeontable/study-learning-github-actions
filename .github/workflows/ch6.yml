@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Run a one-line script
-      if: runner.os == 'Windows'
+      if: runner.os == 'Linux'
       run: echo "Hello, ${{ env.STAGE2 }} Hi!"
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
