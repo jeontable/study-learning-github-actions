@@ -14,7 +14,7 @@ jobs:
                   go-version: '1.14.0'
             - run: go run helloworld.go
             - name: Upload Artifact
-              uses: actions/upload-artifact@v3
+              uses: actions/upload-artifact@v7
               with:
                 name: archive.zip
                 path: build/libs
