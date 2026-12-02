@@ -1,10 +1,10 @@
-name: 구성파일테스트
-run-name: 구성파일테스트 run by @${{ github.actor }}
+name: 구성파일테스트dev
+run-name: 구성파일테스트dev run by @${{ github.actor }}
 
 
 on:
   push:
-    branches: [ main ]
+    branches: [ "main", "dev" ]
   pull_request:
     branches: [ main ]
   workflow_dispatch: 
