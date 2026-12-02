@@ -1,0 +1,54 @@
+name: Verify file
+run-name: Pipeline run by @${{ github.actor }}
+
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch: 
+
+jobs:
+  verify:
+    name: ${{ vars.JOB_NAME }}
+    if: $${{ vars.EXEC_WF == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+        - uses: actions/checkout@v3
+        - run: |
+            [[ -f ${{ vars.FILE_TO_CHECK }} ]] || ( echo "${{ vars.FILE_TO_CHECK }} file needs to be added to ${{ github.repository }}" && exit 1 )
+
+  process:
+    env:
+        STAGE2: beta
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: sh
+    steps:
+    - name: Run a one-line script-sh
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        echo "Hello, ${{ env.STAGE2 }} Hi!"
+        echo $SEHLL
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Run a one-line script-bash
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        echo "Hello, ${{ env.STAGE2 }} Hi!"
+        echo $SEHLL
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Run a multi-line script
+      run: |
+        echo "Add other $GITHUB_WORKFLOW to build"
+        echo "test, adn ${{ github.workflow }} your project"
+        echo "test, adn ${{ runner.os }} your project"
+        echo "test, adn $RUNNEROS your project"
+        echo $GUTHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID
