@@ -28,12 +28,22 @@ jobs:
     defaults:
       run:
         shell: sh
-        working-directory: test
     steps:
-    - name: Run a one-line script
+    - name: Run a one-line script-sh
       if: runner.os == 'Linux'
       shell: bash
-      run: echo "Hello, ${{ env.STAGE2 }} Hi!"
+      run: |
+        echo "Hello, ${{ env.STAGE2 }} Hi!"
+        echo $0
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Run a one-line script-bash
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        echo "Hello, ${{ env.STAGE2 }} Hi!"
+        echo $0
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
