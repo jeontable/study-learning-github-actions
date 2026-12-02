@@ -27,7 +27,7 @@ jobs:
         environment:
             name: dev
         steps:
-            - name: Downlod candidate artifact
+            - name: Downlod candidate artifacts
               uses: actions/download-artifact@v7
               with:
                 name: helloworld-linux
