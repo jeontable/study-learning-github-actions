@@ -34,7 +34,7 @@ jobs:
       shell: bash
       run: |
         echo "Hello, ${{ env.STAGE2 }} Hi!"
-        echo $0
+        echo $SEHLL
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -43,7 +43,7 @@ jobs:
       shell: bash
       run: |
         echo "Hello, ${{ env.STAGE2 }} Hi!"
-        echo $0
+        echo $SEHLL
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
