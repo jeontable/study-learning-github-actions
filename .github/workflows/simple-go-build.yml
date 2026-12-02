@@ -32,7 +32,7 @@ jobs:
               with:
                 name: helloworld-linux
             - name: release to dev
-              uses: softprops/action-gh-release@3.0.5
+              uses: softprops/action-gh-release@v3.0.5
               with:
                 tag_name: v${{ vars.DEV_VERSION }}
                 token: ${{ secrets.DEV_TOKEN }}
