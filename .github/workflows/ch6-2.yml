@@ -4,7 +4,7 @@ run-name: Pipeline2 run by @${{ github.actor }}
 
 on:
   push:
-    branches: [ main ]
+    branches: [ "main", "dev" ]
   pull_request:
     branches: [ main ]
   workflow_dispatch: 
