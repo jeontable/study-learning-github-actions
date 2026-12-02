@@ -1,4 +1,5 @@
 name: Simple Go Build-DEV
+run-name: 개발환경 테스트
 
 on:
     push
