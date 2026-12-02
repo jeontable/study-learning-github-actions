@@ -1,9 +1,7 @@
-name: Simple Go Build
+name: Simple Go Build-DEV
 
 on:
-    push:
-        branches:
-            - main
+    push
 
 jobs:
     build:
@@ -15,4 +13,9 @@ jobs:
               with:
                   go-version: '1.14.0'
             - run: go run helloworld.go
+            - name: Upload Artifact
+              uses: actions/upload-artifact@v3
+              with:
+                name: archive.zip
+                path: build/libs
 
