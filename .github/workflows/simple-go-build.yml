@@ -13,10 +13,12 @@ jobs:
               uses: actions/setup-go@v5
               with:
                   go-version: '1.14.0'
-            - run: go run helloworld.go
+            - run: go build -o build/helloworld helloworld.go
             - name: Upload Artifact
               uses: actions/upload-artifact@v7
               with:
-                name: archive.zip
-                path: build/libs
+                name: helloworld-linux
+                path: build/
+                if-no-files-found: error
+                retention-days: 1
 
