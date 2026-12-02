@@ -36,8 +36,6 @@ jobs:
               with:
                 tag_name: v${{ vars.DEV_VERSION }}
                 token: ${{ secrets.DEV_TOKEN }}
-                prerelease: true
-                draft: true
                 name: dev
                 files: helloworld
                 fail_on_unmatched_files: true
