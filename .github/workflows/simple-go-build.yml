@@ -39,5 +39,5 @@ jobs:
                 prerelease: true
                 draft: true
                 name: dev
-                files: greeting-deploy
+                files: helloworld
                 fail_on_unmatched_files: true
